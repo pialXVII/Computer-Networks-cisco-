@@ -1,0 +1,41 @@
+﻿R1
+en
+conf t
+router rip
+version 2
+no auto-summary
+network 192.168.1.0
+network 192.168.2.0
+passive-interface g0/0
+default-information originate
+
+
+
+
+R2
+
+
+en
+conf t
+router rip
+version 2
+no auto-summary
+network 192.168.2.0
+network 192.168.3.0
+network 192.168.4.0
+passive-interface GigabitEthernet0/0
+default-information originate
+
+
+R3
+
+
+en
+conf t
+router rip
+version 2
+no auto-summary
+network 192.168.4.0
+network 192.168.5.0
+passive-interface GigabitEthernet0/0
+default-information originate

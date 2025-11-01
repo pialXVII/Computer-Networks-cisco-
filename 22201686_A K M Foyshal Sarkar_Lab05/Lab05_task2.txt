@@ -1,0 +1,73 @@
+﻿EDGE ROUTER:
+
+
+en
+conf t
+ip route 0.0.0.0 0.0.0.0 s0/0/0 1
+exit
+show ip route
+
+
+PC A:
+traceart 198.0.0.10
+
+
+EDGE ROUTER:
+ip route 0.0.0.0 0.0.0.0 s0/0/1 5
+exit
+show running-config
+
+
+conf t
+int s0/0/0
+shutdown
+show ip route: S*   0.0.0.0/0 is directly connected, Serial0/0/1
+
+
+PC A:
+tracert 198.0.0.10
+
+
+Edge Router:
+conf t
+int s0/0/0
+no shutdown
+exit
+
+
+PC A:
+tracert 198.0.0.10
+
+
+
+
+Edge Router:
+ipv6 unicast-routing
+ipv6 route ::/0 2001:DB8:A:2::1 5
+end
+Show ip route
+
+
+PC A:
+tracert 198.0.0.10
+
+
+Edge Router:
+conf t
+int s0/0/0
+shutdown
+exit
+
+
+PC A:
+tracert 198.0.0.10
+
+
+Edge Router:
+conf t
+int s0/0/0
+no shutdown
+
+
+PC A:
+tracert 198.0.0.10

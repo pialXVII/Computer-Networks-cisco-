@@ -1,0 +1,6 @@
+R1:
+En
+conf t
+Int g0/0
+ip helper 192.168.60.253
+exit
